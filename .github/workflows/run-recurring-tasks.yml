@@ -12,11 +12,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: astral-sh/setup-uv@v10
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:
+          version: "0.13.12"
           enable-cache: true
+
+      - name: Set up Python
+        run: uv python install
+        with:
+          python-version-file: "pyproject.toml"
 
       - name: Install dependencies
         run: uv sync --locked --no-dev
@@ -27,4 +34,4 @@ jobs:
           NOTION_TASKS_DB_ID: ${{ secrets.NOTION_TASKS_DB_ID }}
           NOTION_EXECUTIONS_DB_ID: ${{ secrets.NOTION_EXECUTIONS_DB_ID }}
           NOTION_TIMEZONES_DB_ID: ${{ secrets.NOTION_TIMEZONES_DB_ID }}
-        run: uv run --locked --no-dev python cli.py
+        run: uv run python cli.py
