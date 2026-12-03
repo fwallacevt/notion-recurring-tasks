@@ -1,0 +1,38 @@
+[project]
+name = "notion-recurring-tasks"
+version = "0.1.0"
+requires-python = "~=3.13"
+dependencies = [
+    "aiohttp[speedups]",
+    "croniter",
+    "loguru",
+    "python-dotenv",
+    "requests",
+    "tzdata",
+    "httpx>=0.23.0",
+]
+
+[dependency-groups]
+dev = [
+    "black",
+    "isort",
+    "mypy",
+    "pylint",
+    "pytest>=7.2.0",
+    "pytest-aiohttp",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-mock",
+    "pytest-xdist",
+    "types-croniter",
+    "types-python-dateutil",
+    "types-requests",
+]
+
+[tool.uv]
+package = false
+default-groups = "all"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.python.org/simple"

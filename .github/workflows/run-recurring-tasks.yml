@@ -12,20 +12,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo content
-        uses: actions/checkout@v2 # checkout the repository content to github runner
+      - uses: actions/checkout@v2
 
-      - name: setup python
-        uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@v10
         with:
-          python-version: "3.13"
+          enable-cache: true
 
-      - name: Install pipenv
-        run: |
-          pip install pipenv
-
-      - name: Install python packages
-        run: pipenv install
+      - name: Install dependencies
+        run: uv sync --locked --no-dev
 
       - name: Execute Python script
         env:
@@ -33,12 +27,4 @@ jobs:
           NOTION_TASKS_DB_ID: ${{ secrets.NOTION_TASKS_DB_ID }}
           NOTION_EXECUTIONS_DB_ID: ${{ secrets.NOTION_EXECUTIONS_DB_ID }}
           NOTION_TIMEZONES_DB_ID: ${{ secrets.NOTION_TIMEZONES_DB_ID }}
-        run: pipenv run python cli.py
-
-      # - name: commit files
-      #   run: |
-      #     git config --local user.email "action@github.com"
-      #     git config --local user.name "GitHub Action"
-      #     git add -A
-      #     git commit -m "update execution" -a
-      #     git push
+        run: uv run --locked --no-dev python cli.py
